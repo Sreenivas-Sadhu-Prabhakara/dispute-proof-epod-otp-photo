@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Dispute-proof ePOD: OTP, photo, e-signature, GPS and time · Open MSME</title>
+<meta name="description" content="Free offline Android and iOS proof-of-delivery app for couriers, 3PLs and distributors in India and the Philippines: recipient OTP, photo of the goods, finger signature, GPS and time, sealed in a hash-chained archive and emailed to the shipper from your own mail app.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Dispute-proof ePOD: OTP, photo, e-signature, GPS and time">
+<meta property="og:description" content="Replace the paper POD slip with a sealed record the shipper can check: who took it, where, when, what it looked like, and the code only the recipient had.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<script src="assets/theme-init.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="dot"></span>
+      <b>Open MSME</b>
+      <span class="tag">dispute-proof ePOD</span>
+    </a>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" data-themer type="button">Theme</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Logistics · India + Philippines</div>
+      <h1>Dispute-proof proof of delivery: OTP, photo, e-signature, GPS and time</h1>
+      <p class="lede">The paper POD slip gets lost, and then &ldquo;it never arrived&rdquo; is one person&rsquo;s word against another&rsquo;s. This app replaces the slip with a sealed record: the code only the recipient was given, a photo of the goods at the door, the recipient&rsquo;s signature, and where and when it happened &mdash; emailed to the shipper and kept in a searchable archive on the driver&rsquo;s phone.</p>
+      <div class="who">
+        <span class="pill">Last-mile couriers, 3PLs and distributors</span>
+        <span class="pill reg">On-device only</span>
+        <span class="pill reg">No account, no server</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="card">
+      <div class="prose">
+        <h2>What it does</h2>
+        <p>Book a consignment &mdash; tracking number, shipper and their email, consignee, address, contents, packages, declared value, and the invoice, delivery challan or delivery receipt it travels against. The app makes a <strong>six-digit OTP</strong>, shows it <strong>once</strong>, and you send it to the recipient from your own SMS or WhatsApp. The phone keeps only a salted SHA-256 of it.</p>
+        <p>At the door the driver captures five things, and the record cannot be sealed until each is there or its absence is explained:</p>
+        <ul>
+          <li><strong>OTP</strong> &mdash; the recipient reads it out; five wrong tries lock it. If they cannot give it, the driver must write why, and the POD says so.</li>
+          <li><strong>Photo</strong> &mdash; one to four, straight from the camera (never the gallery), each hashed the moment it is taken.</li>
+          <li><strong>Who received it</strong> &mdash; name, and whether it was the consignee, family, staff or security.</li>
+          <li><strong>Signature</strong> &mdash; drawn with a finger; a tap or a stray swipe does not count.</li>
+          <li><strong>GPS and time</strong> &mdash; read automatically, with the accuracy the phone reports; a mock location is flagged.</li>
+        </ul>
+        <p>Sealing writes a <strong>hash-chained record</strong>: one SHA-256 over every piece of evidence, the consignment&rsquo;s booked details and the hash of the record before it. Change anything afterwards &mdash; the time, a name, a photo file, the address the parcel was booked to &mdash; and <em>Verify archive</em> names the record that no longer matches. A failed attempt (nobody home, refused, wrong address, closed) is sealed the same way, so &ldquo;the driver never came&rdquo; has an answer too.</p>
+        <p>Then <strong>Email POD to shipper</strong> hands a ready email to the phone&rsquo;s own mail app: a subject with the tracking number and outcome, a plain summary, a standalone HTML POD document with the signature drawn inline, and the photos attached. The document lists every photo&rsquo;s SHA-256 so the shipper can check them with any hashing tool.</p>
+
+        <h2>Who it&rsquo;s for</h2>
+        <p>Last-mile couriers, third-party logistics firms and distributors in India and the Philippines who still run on paper POD slips, and the drivers who carry them: one phone, one hand free, a doorstep, and the next drop waiting.</p>
+
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li>Dispatcher books the consignment and sends the recipient their OTP from their own messaging app.</li>
+          <li>Driver opens the consignment at the door and taps <em>Capture delivery</em>. GPS starts at once.</li>
+          <li>Recipient reads out the OTP; the driver checks it. Wrong codes are counted and saved.</li>
+          <li>Driver photographs the goods, types the receiver&rsquo;s name, and hands over the phone for a signature.</li>
+          <li>The screen lists anything missing and anything weak (no OTP, coarse or mock GPS, received by someone else). <em>Seal the record</em> unlocks only when nothing is missing.</li>
+          <li>Driver taps <em>Email POD to shipper</em> and sends it from their mail app.</li>
+          <li>Later, anyone with the phone searches the archive by tracking number, name, address or invoice number, and runs <em>Verify archive</em> before relying on a record.</li>
+        </ol>
+
+        <h2>Worked example</h2>
+        <p>Consignment <code>LBC-778</code>, Bayani Supplies to Maria Santos, Quezon City, against a delivery receipt. The OTP check passes on the second try, one photo, signed, GPS &plusmn;6 m. The shipper receives:</p>
+<pre><code>Subject: POD LBC-778: Delivered 2026-12-08 14:32 (UTC+08:00)
+
+Dear Bayani Supplies,
+
+Consignment LBC-778 for Maria Santos was delivered on
+2026-12-08 14:32 (UTC+08:00) and received by Maria Santos (the consignee).
+Condition: In good order.
+
+OTP: verified at the door
+Location: 14.599500, 120.984200 (±6 m)
+Photos attached: 1
+
+Record #1, SHA-256 3f9c…e21a   (64 hex characters; shortened here)
+The attached POD document lists the hash of every photo.</code></pre>
+        <p>Had the recipient not had the code, the line would read <code>OTP: NOT verified &mdash; Recipient phone dead</code> and the same reason would be printed in a &ldquo;Noted at the door&rdquo; box on the document. The record is never silently weaker than it looks.</p>
+
+        <h2>The rules it works with</h2>
+        <table class="breakdown">
+          <tr><th>Rule</th><th>What the app does with it</th></tr>
+          <tr><td>India &mdash; CGST Rules 2017, rule 55 (delivery challan)</td><td>The POD names the tax invoice or delivery challan the goods moved under and the consignor&rsquo;s GSTIN, which is checked for shape and check character. The POD is not itself a tax invoice or challan.</td></tr>
+          <tr><td>India &mdash; Information Technology Act, 2000 (sections 3A and 5)</td><td>The finger signature is kept as an electronic record of acceptance. It is <strong>not</strong> an electronic signature by a technique notified under section 3A (such as Aadhaar eSign), and the document says so.</td></tr>
+          <tr><td>Philippines &mdash; BIR invoicing rules (Ease of Paying Taxes Act, RA 11976)</td><td>The POD names the sales invoice or delivery receipt the goods moved under and the consignor&rsquo;s TIN (shape check only). It is not itself an invoice. What a delivery receipt must show: check current BIR rules.</td></tr>
+          <tr><td>Philippines &mdash; Electronic Commerce Act of 2000 (RA 8792)</td><td>The finger signature is an electronic signature in the Act&rsquo;s sense; whether it suffices for a particular purpose is for the parties to judge.</td></tr>
+        </table>
+
+        <h2>Build &amp; run</h2>
+        <p>Flutter 3.44 or newer. Connect a phone, or start an emulator, and run:</p>
+<pre><code>git clone https://github.com/sreenivas-sadhu-prabhakara/dispute-proof-epod-otp-photo.git
+cd dispute-proof-epod-otp-photo
+
+flutter pub get
+flutter run                 # on a connected phone or emulator
+
+flutter test                # OTP, chain, tamper checks, documents, screens
+flutter analyze
+
+flutter build apk --release # Android
+flutter build ios --release # iOS, on a Mac with Xcode</code></pre>
+        <p>The app asks for the camera and for location while in use, at the moment a delivery is captured. Refuse location and it still works &mdash; the driver writes why there is no fix, and the POD says so.</p>
+
+        <h2>What it stores</h2>
+        <p>One <code>archive.json</code> and a <code>photos/</code> folder in the app&rsquo;s own storage on the phone. The released Android app has no internet permission. Nothing is sent anywhere by the app; OTPs, PODs and the CSV export leave only through the share sheet, sent by you.</p>
+      </div>
+
+      <h2>Features</h2>
+      <div class="featgrid">
+        <div class="feat"><h3>Recipient OTP</h3><p>Six digits, shown once, stored as a salted hash, five tries, three days&rsquo; validity, reissue when lost.</p></div>
+        <div class="feat"><h3>Camera-only photos</h3><p>Up to four per drop, hashed when taken; the hash travels in the record and in the document.</p></div>
+        <div class="feat"><h3>Finger signature</h3><p>Kept as strokes, drawn inline as SVG on the POD, hashed exactly.</p></div>
+        <div class="feat"><h3>GPS and time</h3><p>Accuracy, reading time and mock-location flag recorded; coarse or stale fixes are called out.</p></div>
+        <div class="feat"><h3>Hash-chained archive</h3><p>Each record seals the last. Verify re-walks the chain and re-hashes every photo on the phone.</p></div>
+        <div class="feat"><h3>Failed attempts too</h3><p>Not home, refused, wrong address, closed &mdash; sealed with place and time, and the consignment stays open for a retry.</p></div>
+        <div class="feat"><h3>Search</h3><p>By tracking number, name, phone, address, contents or invoice number; filter by pending, attempted or delivered.</p></div>
+        <div class="feat"><h3>CSV export</h3><p>One row per consignment with its last attempt and record hash, safe to open in a spreadsheet.</p></div>
+      </div>
+
+      <div class="note">
+        <p><strong>What this app does not do.</strong> There is <strong>no server, no sync and no automatic email</strong>. The app composes the POD email; the driver sends it from their own mail app and chooses the recipient (the shipper&rsquo;s address is in the message). The archive lives on one phone: lose the phone and the archive goes with it, unless you exported it.</p>
+        <p>The hash chain makes <strong>edits detectable, not impossible</strong>, and it cannot stop someone deleting the whole archive. The OTP check runs on the driver&rsquo;s phone against a stored hash: it stops guessing at the door, not a determined insider with the phone&rsquo;s files. Time is the phone&rsquo;s clock and location is the phone&rsquo;s GPS; the app records what the phone reports and flags a mock location when the phone admits to one.</p>
+        <p>The drawn signature is <strong>not an Aadhaar eSign or a digital signature certificate</strong>. The POD is <strong>not a tax invoice, delivery challan or delivery receipt</strong>; it records the delivery of goods that moved under one. The app does not generate e-way bills or e-invoices. GSTIN is checked for its check character; a Philippine TIN only for its shape.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

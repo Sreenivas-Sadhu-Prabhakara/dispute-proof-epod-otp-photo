@@ -1,0 +1,26 @@
+name: epod
+description: "Dispute-proof proof of delivery: OTP, photo, e-signature, GPS and time, in a tamper-evident archive on the phone."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Each of these does something the app cannot do itself; see the README.
+  crypto: ^3.0.8
+  image_picker: ^1.2.4
+  geolocator: ^14.2.0
+  path_provider: ^2.1.6
+  share_plus: ^13.3.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
